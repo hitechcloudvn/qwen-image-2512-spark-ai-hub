@@ -1,88 +1,26 @@
-# Qwen Image 2512 — Spark AI Hub
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="Qwen Image 2512 for DGX Spark: Text to image with Qwen-Image-2512 on NVIDIA DGX Spark, from a prebuilt image"></p>
 
-[![CI](https://github.com/hitechcloudvn/qwen-image-2512-spark-ai-hub/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/qwen-image-2512-spark-ai-hub/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/hitechcloudvn/qwen-image-2512-spark-ai-hub)](https://github.com/hitechcloudvn/qwen-image-2512-spark-ai-hub/releases)
-[![GHCR](https://img.shields.io/badge/GHCR-qwen--image--2512--spark--ai--hub-blue)](https://github.com/hitechcloudvn/qwen-image-2512-spark-ai-hub/pkgs/container/qwen-image-2512-spark-ai-hub)
+# Qwen Image 2512 for DGX Spark
 
-**Tiếng Việt** · [English](#english)
+**English** · [Tiếng Việt](README.vi.md)
 
-> Bộ đóng gói mỏng (thin container wrapper) chạy Gradio UI cho mô hình chính thức
-> [`Qwen/Qwen-Image-2512`](https://huggingface.co/Qwen/Qwen-Image-2512) trên **NVIDIA DGX Spark** —
-> một phần của hệ sinh thái **Spark AI Hub**.
+A small Gradio app around the official [`Qwen/Qwen-Image-2512`](https://huggingface.co/Qwen/Qwen-Image-2512) model, packaged as a `linux/arm64` CUDA 13 container for **NVIDIA DGX Spark** and used by the Spark AI Hub. The model is downloaded into a Docker volume on first use, not baked into the image.
 
----
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/qwen-image-2512-spark-ai-hub-en.pptx), [PDF](docs/presentation/qwen-image-2512-spark-ai-hub-en.pdf)
 
-## Tiếng Việt
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="What the app offers: Prompt to image; Repeatable results; Saved output; CPU offload"></p>
 
-### Mục tiêu
+## How it works
 
-- Không build Docker trực tiếp trên thiết bị trong quá trình cài đặt Spark AI Hub.
-- Ảnh `linux/arm64` với CUDA 13 tương thích NVIDIA DGX Spark (GB10).
-- Mô hình được tải xuống và lưu trong Docker volume lúc chạy.
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Open the page → First request → Generation → Result"></p>
 
-### Thành phần
-
-- Cài wheel PyTorch tương thích CUDA 13 cho ARM64.
-- Cài runtime dựa trên diffusers cần thiết cho Qwen Image.
-- Chạy ứng dụng Gradio nhỏ để tạo ảnh từ lời nhắc (prompt).
-
-### Chạy nhanh
-
-```bash
-docker run --gpus all -p 7860:7860 \
-  -v qwen-image-2512-output:/data/output \
-  -v qwen-image-2512-hf-cache:/root/.cache/huggingface \
-  ghcr.io/hitechcloudvn/qwen-image-2512-spark-ai-hub:latest
-```
-
-Lần khởi động đầu tiên sẽ tải mô hình vào volume, vì vậy có thể hơi lâu.
-Mở giao diện tại `http://<host>:7860`.
-
-### Biến môi trường
-
-| Biến | Mặc định | Mô tả |
-| --- | --- | --- |
-| `MODEL_ID` | `Qwen/Qwen-Image-2512` | ID mô hình trên Hugging Face |
-| `OUTPUT_DIR` | `/data/output` | Thư mục lưu ảnh kết quả |
-| `PORT` | `7860` | Cổng Gradio |
-| `ENABLE_CPU_OFFLOAD` | `0` | `1` = offload mô hình sang CPU (tiết kiệm VRAM) |
-
-### Kho mã & hình ảnh
-
-- GitHub: <https://github.com/hitechcloudvn/qwen-image-2512-spark-ai-hub>
-- GitLab: <https://gitlab.com/hitechcloudvn/qwen-image-2512-spark-ai-hub>
-- Ảnh container (GHCR): `ghcr.io/hitechcloudvn/qwen-image-2512-spark-ai-hub`
-- Releases: <https://github.com/hitechcloudvn/qwen-image-2512-spark-ai-hub/releases>
-
-### Tài liệu
-
-- [Kiến trúc / Architecture](docs/architecture.md)
-- [Triển khai / Deployment](docs/deployment.md)
-- [Phát hành / Releasing](docs/releasing.md)
-- [Đóng góp / Contributing](CONTRIBUTING.md)
-- [Nhật ký thay đổi / Changelog](CHANGELOG.md)
-
----
-
-## English
-
-> Thin container wrapper running a Gradio UI around the official
-> [`Qwen/Qwen-Image-2512`](https://huggingface.co/Qwen/Qwen-Image-2512) model on **NVIDIA DGX Spark** —
-> part of the **Spark AI Hub** ecosystem.
-
-### Goals
-
-- No on-device Docker build during the Spark AI Hub install.
-- `linux/arm64` CUDA 13 image compatible with NVIDIA DGX Spark (GB10).
-- The model is downloaded and stored in Docker volumes at runtime.
-
-### Components
+## Components
 
 - Installs the CUDA 13-compatible ARM64 PyTorch wheels.
 - Installs the minimal diffusers-based runtime needed for Qwen Image.
 - Runs a small Gradio app for text-to-image generation.
 
-### Quick start
+## Quick start
 
 ```bash
 docker run --gpus all -p 7860:7860 \
@@ -94,7 +32,7 @@ docker run --gpus all -p 7860:7860 \
 First launch downloads the model into the volume, so initial startup can take a while.
 Open the UI at `http://<host>:7860`.
 
-### Environment variables
+## Environment variables
 
 | Variable | Default | Description |
 | --- | --- | --- |
@@ -103,17 +41,29 @@ Open the UI at `http://<host>:7860`.
 | `PORT` | `7860` | Gradio port |
 | `ENABLE_CPU_OFFLOAD` | `0` | `1` = offload model to CPU (saves VRAM) |
 
-### Repositories & images
+## Repositories & images
+
+[![CI](https://github.com/hitechcloudvn/qwen-image-2512-spark-ai-hub/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/qwen-image-2512-spark-ai-hub/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/hitechcloudvn/qwen-image-2512-spark-ai-hub)](https://github.com/hitechcloudvn/qwen-image-2512-spark-ai-hub/releases)
 
 - GitHub: <https://github.com/hitechcloudvn/qwen-image-2512-spark-ai-hub>
 - GitLab: <https://gitlab.com/hitechcloudvn/qwen-image-2512-spark-ai-hub>
 - Container image (GHCR): `ghcr.io/hitechcloudvn/qwen-image-2512-spark-ai-hub`
 - Releases: <https://github.com/hitechcloudvn/qwen-image-2512-spark-ai-hub/releases>
 
-### Documentation
+## Documentation
 
 - [Architecture / Kiến trúc](docs/architecture.md)
 - [Deployment / Triển khai](docs/deployment.md)
 - [Releasing / Phát hành](docs/releasing.md)
 - [Contributing / Đóng góp](CONTRIBUTING.md)
 - [Changelog / Nhật ký thay đổi](CHANGELOG.md)
+
+## Upstream and licence
+
+- The model is [Qwen/Qwen-Image-2512](https://huggingface.co/Qwen/Qwen-Image-2512); its licence is on the model page. `diffusers` is installed from its main branch at build time.
+- This wrapper: source available for non-commercial use under the Pho Tue Non-Commercial Use License v1.0, see [LICENSE](LICENSE).
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)
